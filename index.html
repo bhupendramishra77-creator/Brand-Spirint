@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Sprint — Build a Brand. Build a Career.</title>
+<style>
+:root{
+ --navy:#173b72;--blue:#2868d7;--sky:#eaf3ff;--mint:#dff8ed;--green:#15966b;
+ --coral:#ff806e;--yellow:#ffd66b;--purple:#8265d5;--ink:#20324d;--muted:#62728a;
+ --paper:#f7faff;--white:#fff;--line:#dce6f3;--shadow:0 14px 38px rgba(37,76,130,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7fbff,#eef7ff 52%,#f5fff9);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,54px);background:#ffffffdc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.6px;font-size:1.2rem;color:var(--navy)}
+.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),#65c9a2);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 6px 15px #2868d744}
+.pill{background:var(--mint);color:#08734f;border-radius:99px;padding:8px 13px;font-weight:800;font-size:.78rem}
+.wrap{max-width:1160px;margin:0 auto;padding:30px 20px 70px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:stretch;margin:12px 0 24px}
+.hero-main{background:linear-gradient(120deg,#e4efff,#f0fbff 58%,#e5fff2);border:1px solid #d6e6fb;border-radius:28px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.eyebrow{color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:1.6px;font-size:.73rem}
+h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:.98;letter-spacing:-2.6px;color:var(--navy);margin:13px 0}
+.hero p{font-size:1.06rem;line-height:1.6;max-width:650px;color:#526781}
+.hero-art{font-size:clamp(5rem,11vw,9rem);position:absolute;right:28px;bottom:0;transform:rotate(-8deg);filter:drop-shadow(0 14px 8px #2868d722)}
+.hero-side{border-radius:28px;background:linear-gradient(145deg,#fff,#f8f5ff);border:1px solid #e6defb;padding:25px;display:flex;flex-direction:column;justify-content:space-between}
+.avatar-row{display:flex;gap:9px;flex-wrap:wrap;font-size:1.8rem}
+.statline{display:flex;gap:10px;margin-top:18px}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;flex:1}
+.stat strong{display:block;font-size:1.4rem;color:var(--navy)}
+.stat small{color:var(--muted);font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:18px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h2{margin:0;color:var(--navy);font-size:1.35rem;letter-spacing:-.5px}
+h3{margin:0 0 8px;color:var(--navy)}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.module{padding:18px;border-radius:18px;border:1px solid var(--line);background:#fbfdff;min-height:142px}
+.module .emoji{font-size:1.8rem}
+.module h3{margin:10px 0 5px}
+.module p{font-size:.9rem;line-height:1.45;margin:0;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{padding:13px 18px;border-radius:13px;font-weight:850;transition:.18s transform,.18s box-shadow}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #173b7222}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf2ff;color:var(--navy)}
+.green{background:var(--green);color:white}
+.coral{background:#fff0ed;color:#b94d40}
+input{width:100%;border:1px solid #cbd9eb;border-radius:12px;padding:13px 14px;color:var(--ink);background:white;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2868d722}
+.field{max-width:440px}
+.progress{height:10px;background:#eaf0f8;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#4bc49a);width:0%;transition:width .3s}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.question{font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.35;font-weight:850;color:var(--navy);margin:24px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{padding:16px;text-align:left;border:2px solid var(--line);border-radius:15px;background:#fbfdff;color:var(--ink);font-weight:750;min-height:64px}
+.option:hover{border-color:#91b6ef;background:#f2f7ff}
+.option.correct{border-color:#26a879;background:#e8fff5}
+.option.wrong{border-color:#ed8c7e;background:#fff0ed}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:14px;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e8fff5;color:#116746}
+.feedback.bad{background:#fff2ee;color:#934437}
+.leader-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #edf1f7}
+.rank{width:32px;height:32px;border-radius:10px;background:#edf4ff;display:grid;place-items:center;font-weight:900;color:var(--blue)}
+.leader-row.me{background:#f0fbf7;border-radius:12px}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.floaty{position:absolute;bottom:-40px;font-size:24px;animation:rise 2.2s ease-out forwards}
+@keyframes rise{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+.hidden{display:none!important}
+.certificate{background:linear-gradient(135deg,#fff,#f3f9ff);border:9px double #b9d2f2;padding:clamp(20px,4vw,45px);text-align:center;border-radius:12px;position:relative}
+.certificate:before{content:"✦";font-size:2rem;color:#e3b84f}
+.cert-title{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);color:#173b72;margin:8px}
+.cert-name{font-family:Georgia,serif;font-size:2rem;color:#15966b;border-bottom:1px solid #bdd1e8;display:inline-block;padding:8px 24px;margin:12px}
+.cert-meta{display:flex;justify-content:space-between;gap:18px;margin-top:32px;text-align:left;font-size:.9rem}
+.disclaimer{font-size:.76rem;color:#78869a;margin-top:20px;line-height:1.45}
+footer{text-align:center;color:#718199;font-size:.8rem;padding:20px}
+.toast{position:fixed;top:82px;right:20px;background:#173b72;color:white;padding:12px 17px;border-radius:12px;z-index:12;box-shadow:var(--shadow)}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hero-art{opacity:.25}.options{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.topbar{padding:13px}.wrap{padding:20px 13px 50px}.statline{flex-direction:column}.cert-meta{flex-direction:column;text-align:center}.hero-main{min-height:330px}}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties"></div>
+<header class="topbar">
+ <div class="brand"><div class="logo">✦</div> BRAND SPRINT</div>
+ <div class="pill">CAREER MODE: ON 🚀</div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="hero-main">
+   <div class="eyebrow">The personal branding challenge</div>
+   <h1>Build a brand.<br>Build a career.</h1>
+   <p>Your skills get you noticed. Your story makes you memorable. Play through fast challenges, make smart career moves and discover the brand employers remember.</p>
+   <div class="actions"><button class="btn primary" onclick="startGame()">Start the sprint →</button><button class="btn secondary" onclick="showSection('how')">How to play</button></div>
+   <div class="hero-art">🎯</div>
+  </div>
+  <aside class="hero-side">
+   <div><div class="eyebrow">Your squad energy</div><h2 style="margin:10px 0">Make your first impression count.</h2><p class="muted">Solo play is live. Team play and shared leaderboards can be connected to a live classroom server in a hosted edition.</p></div>
+   <div class="avatar-row"><span>🦊</span><span>🐼</span><span>🐸</span><span>🐯</span><span>🦄</span><span>🐙</span></div>
+   <div class="statline"><div class="stat"><strong id="heroXP">0</strong><small>XP earned</small></div><div class="stat"><strong id="heroDone">0/10</strong><small>Challenges</small></div></div>
+  </aside>
+ </section>
+
+ <section class="panel" id="profile">
+  <div class="section-head"><h2>👋 First, meet your player</h2><span class="pill">1 minute setup</span></div>
+  <div class="field"><label for="playerName"><b>Your name / gamer tag</b></label><input id="playerName" maxlength="36" placeholder="e.g. BrandBoss27" value=""></div>
+  <div class="actions"><button class="btn secondary" onclick="savePlayer()">Save player profile</button><span class="muted" id="profileStatus" style="align-self:center">Choose a name to personalise your sprint.</span></div>
+ </section>
+
+ <section class="panel" id="how">
+  <div class="section-head"><h2>🕹️ Your mission map</h2><span class="muted">10 quick challenges</span></div>
+  <div class="grid">
+   <div class="module"><div class="emoji">🧭</div><h3>1. Brand DNA</h3><p>Find your strengths, values and professional promise.</p></div>
+   <div class="module"><div class="emoji">📣</div><h3>2. Tell your story</h3><p>Turn projects and experiences into proof of value.</p></div>
+   <div class="module"><div class="emoji">💼</div><h3>3. Digital presence</h3><p>Build a consistent, credible professional footprint.</p></div>
+   <div class="module"><div class="emoji">🤝</div><h3>4. Network smart</h3><p>Make meaningful connections, not random requests.</p></div>
+   <div class="module"><div class="emoji">🎤</div><h3>5. Interview energy</h3><p>Communicate impact with clear examples.</p></div>
+   <div class="module"><div class="emoji">🛡️</div><h3>6. Reputation reset</h3><p>Handle feedback, mistakes and online conduct.</p></div>
+  </div>
+ </section>
+
+ <section class="panel hidden" id="game">
+  <div class="quiz-top"><div><div class="eyebrow" id="roundLabel">ROUND 1 · BRAND DNA</div><h2 id="gameHeading">The Brand Builder</h2></div><div class="pill">⭐ <span id="xp">0</span> XP</div></div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="quiz-top"><span class="muted" id="questionCount">Challenge 1 of 10</span><span class="muted" id="timer">⏱ No rush — think smart</span></div>
+  <div class="question" id="questionText"></div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions"><button class="btn primary hidden" id="nextBtn" onclick="nextQuestion()">Next challenge →</button><button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Music: Off</button></div>
+ </section>
+
+ <section class="panel hidden" id="results">
+  <div class="section-head"><h2>🏁 Sprint complete!</h2><span class="pill">Participation unlocked</span></div>
+  <h2 style="font-size:2.2rem;margin:12px 0" id="resultTitle">You showed up. That's a win.</h2>
+  <p class="muted" id="resultCopy"></p>
+  <div class="statline"><div class="stat"><strong id="finalXP">0</strong><small>XP earned</small></div><div class="stat"><strong id="finalCorrect">0/10</strong><small>Correct answers</small></div><div class="stat"><strong id="finalBadge">🌱</strong><small>Your badge</small></div></div>
+  <div class="actions"><button class="btn green" onclick="makeCertificate()">Get participation certificate</button><button class="btn secondary" onclick="showLeaderboard()">View leaderboard</button><button class="btn coral" onclick="restart()">Play again</button></div>
+ </section>
+
+ <section class="panel hidden" id="leaderboard">
+  <div class="section-head"><h2>🏆 Sprint leaderboard</h2><span class="pill">This device · demo scores</span></div>
+  <p class="muted">Local demo leaderboard. A live multiplayer classroom leaderboard requires a shared backend and player sessions.</p>
+  <div id="leaderRows"></div>
+  <div class="actions"><button class="btn secondary" onclick="showSection('results')">Back to results</button></div>
+ </section>
+
+ <section class="panel hidden" id="certificate">
+  <div class="section-head"><h2>🎓 Your certificate</h2><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div>
+  <div class="certificate" id="certificatePaper">
+   <div class="eyebrow">ABC COLLEGE MUMBAI · BRAND SPRINT</div>
+   <div class="cert-title">Certificate of Participation</div>
+   <p style="color:#63748d">This certificate is presented to</p>
+   <div class="cert-name" id="certName">Player Name</div>
+   <p style="line-height:1.65;color:#435875">For participating in the <b>Brand Sprint: Build a Brand. Build a Career.</b><br>interactive personal branding and employability learning simulation.</p>
+   <p style="color:#63748d">Awarded on <b id="certDate"></b></p>
+   <div class="cert-meta"><div><b>Issuing authority</b><br>ABC College Mumbai</div><div style="text-align:right"><b>Signing authority</b><br>HushHushPuppies</div></div>
+   <div class="disclaimer">Participation recognition only. This is a demo certificate template and is not evidence of an accredited qualification, academic credit or formal institutional authorization. Use of the issuing and signing authority names is subject to their approval.</div>
+  </div>
+ </section>
+ <footer>BRAND SPRINT · Learn it. Live it. Own your story. ✨</footer>
+</main>
+<script>
+const questions=[
+ {cat:"BRAND DNA",q:"A recruiter asks, “What makes you different?” What is the strongest starting point?",o:["I am hardworking and passionate","A clear strength, backed by a real example and the value it created","I can do anything the company needs","I have many certificates"],a:1,e:"A credible personal brand connects a strength to evidence and value. Specific proof is more memorable than generic claims."},
+ {cat:"BRAND DNA",q:"Which statement is closest to a useful personal brand promise?",o:["I want a great job","I help teams turn customer insights into practical marketing ideas","I am the best student in my class","I know every digital tool"],a:1,e:"A strong promise says who you help, what you help them do and the value you bring."},
+ {cat:"TELL YOUR STORY",q:"You completed a college project. How should you describe it on your portfolio?",o:["Write “worked on a project”","List every task without context","Explain the challenge, your contribution, process and outcome","Copy the project brief"],a:2,e:"Use a mini case study: challenge → action → evidence/outcome → learning. Be honest about your role."},
+ {cat:"TELL YOUR STORY",q:"Which is the best way to describe a skill you are still developing?",o:["Claim expert-level mastery","Hide it completely","State your current level and show how you are practising it","Add it to every profile keyword list"],a:2,e:"Honest positioning plus evidence of learning builds trust and shows growth mindset."},
+ {cat:"DIGITAL PRESENCE",q:"Your LinkedIn profile has a headline that says only “Student”. What is the best upgrade?",o:["Add a long quote","Use a clear direction, relevant skills and area of interest","Add emojis between every word","Write “Open to anything”"],a:1,e:"A focused headline helps people quickly understand your interests and the value you are building toward."},
+ {cat:"DIGITAL PRESENCE",q:"You want to publish a project screenshot that includes a client's private data. What should you do?",o:["Post it quickly for engagement","Blur only the company logo","Get permission and remove confidential or identifying information","Share it in a story instead"],a:2,e:"Professional credibility includes consent, confidentiality and responsible handling of information."},
+ {cat:"NETWORK SMART",q:"You meet an alum working in your target industry. What is a thoughtful first message?",o:["Please get me a job","Send your CV without context","Introduce yourself, mention a genuine point of connection and ask one focused question","Send “Hi” repeatedly"],a:2,e:"Good networking begins with relevance, respect and curiosity—not an immediate demand."},
+ {cat:"NETWORK SMART",q:"After an informational conversation, what is the strongest follow-up?",o:["Nothing; wait for them to contact you","Send a brief thank-you and mention one useful insight you will act on","Ask them to endorse every skill","Message them daily"],a:1,e:"A concise, specific thank-you demonstrates listening and turns a conversation into a relationship."},
+ {cat:"INTERVIEW ENERGY",q:"An interviewer asks about a challenge you handled. Which structure helps you answer clearly?",o:["STAR: Situation, Task, Action, Result","Only describe the situation","Talk about what the team did, not your role","Give a one-word answer"],a:0,e:"STAR makes your contribution understandable and gives the interviewer evidence of how you work."},
+ {cat:"REPUTATION RESET",q:"You receive constructive feedback on a public post. What is the most professional response?",o:["Argue immediately","Delete your account","Pause, assess the feedback, respond respectfully if useful and make corrections when needed","Ask friends to attack the commenter"],a:2,e:"A thoughtful response shows judgement. Own genuine mistakes and avoid escalating disagreement."}
+];
+let index=0,score=0,xp=0,answered=false,player="Brand Sprinter",music=false,audioCtx=null;
+function showSection(id){["profile","how","game","results","leaderboard","certificate"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");}
+function savePlayer(){let v=document.getElementById("playerName").value.trim();if(v)player=v;document.getElementById("playerName").value=player;document.getElementById("profileStatus").textContent="Player ready: "+player+" ✨";toast("Profile saved!");}
+function startGame(){savePlayer();index=0;score=0;xp=0;document.getElementById("xp").textContent=xp;showSection("game");renderQuestion();}
+function renderQuestion(){answered=false;let q=questions[index];document.getElementById("roundLabel").textContent="ROUND "+(index+1)+" · "+q.cat;document.getElementById("gameHeading").textContent="The Brand Builder";document.getElementById("questionCount").textContent="Challenge "+(index+1)+" of "+questions.length;document.getElementById("progressBar").style.width=(index/questions.length*100)+"%";document.getElementById("questionText").textContent=q.q;document.getElementById("feedback").className="feedback";document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");let area=document.getElementById("options");area.innerHTML="";q.o.forEach((opt,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+opt;b.onclick=()=>choose(i,b);area.appendChild(b);});}
+function choose(choice,btn){if(answered)return;answered=true;let q=questions[index],good=choice===q.a;document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});if(good){score++;xp+=100;btn.classList.add("correct");celebrate("🎉");}else{btn.classList.add("wrong");}document.getElementById("xp").textContent=xp;document.getElementById("heroXP").textContent=xp;let f=document.getElementById("feedback");f.className="feedback show "+(good?"good":"bad");f.innerHTML="<b>"+(good?"Nice move! +100 XP":"Good learning moment")+"</b><br>"+q.e;document.getElementById("nextBtn").textContent=index===questions.length-1?"See my results →":"Next challenge →";document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("heroDone").textContent=(index+1)+"/10";}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion();}else finish();}
+function finish(){document.getElementById("progressBar").style.width="100%";document.getElementById("finalXP").textContent=xp;document.getElementById("finalCorrect").textContent=score+"/10";let badge=score>=8?"🚀 Brand Pro":score>=5?"✨ Brand Builder":"🌱 Brand Starter";document.getElementById("finalBadge").textContent=badge;document.getElementById("resultTitle").textContent=score>=8?"Your brand game is strong!":score>=5?"You’re building momentum!":"Every strong brand starts somewhere.";document.getElementById("resultCopy").textContent="You completed all 10 challenges, "+player+". Your score is "+score+"/10. Keep collecting proof of your skills and practising your story.";document.getElementById("heroDone").textContent="10/10";let rows=JSON.parse(localStorage.getItem("brandSprintScores")||"[]");rows.push({name:player,xp:xp,score:score});rows.sort((a,b)=>b.xp-a.xp);localStorage.setItem("brandSprintScores",JSON.stringify(rows.slice(0,8)));showSection("results");celebrate("🎊");}
+function showLeaderboard(){let rows=JSON.parse(localStorage.getItem("brandSprintScores")||"[]");if(!rows.length)rows=[{name:player,xp:xp,score:score}];document.getElementById("leaderRows").innerHTML=rows.map((r,i)=>'<div class="leader-row '+(r.name===player?'me':'')+'"><div class="rank">'+(i+1)+'</div><div style="flex:1"><b>'+escapeHTML(r.name)+'</b><div class="muted" style="font-size:.8rem">'+r.score+'/10 correct</div></div><b>'+r.xp+' XP</b></div>').join("");showSection("leaderboard");}
+function makeCertificate(){document.getElementById("certName").textContent=player;document.getElementById("certDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});showSection("certificate");}
+function restart(){startGame();}
+function toggleMusic(){if(!music){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();let notes=[261.63,329.63,392,523.25],i=0;music=true;document.getElementById("musicBtn").textContent="♫ Music: On";window.musicLoop=setInterval(()=>{if(!music)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.22);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.23);},280);}catch(e){toast("Audio is unavailable in this browser.");}}else{music=false;clearInterval(window.musicLoop);document.getElementById("musicBtn").textContent="♫ Music: Off";}}
+function celebrate(symbol){let box=document.getElementById("floaties");for(let i=0;i<9;i++){let s=document.createElement("span");s.className="floaty";s.textContent=[symbol,"✨","💙","🙌","⭐"][i%5];s.style.left=(5+Math.random()*90)+"%";s.style.animationDelay=(Math.random()*.6)+"s";box.appendChild(s);setTimeout(()=>s.remove(),3000);}}
+function toast(msg){let t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")savePlayer();});
+</script>
+<style>@media print{body{background:white}.topbar,.hero,#profile,#how,#game,#results,#leaderboard,footer,.section-head button{display:none!important}.wrap{padding:0}.panel{border:0;box-shadow:none;margin:0;padding:0}.certificate{border:9px double #b9d2f2;min-height:90vh;display:flex;flex-direction:column;justify-content:center}.disclaimer{font-size:9pt}}</style>
+</body>
+</html>

@@ -95,7 +95,7 @@ footer{text-align:center;color:#718199;font-size:.8rem;padding:20px}
    <div class="eyebrow">The personal branding challenge</div>
    <h1>Build a brand.<br>Build a career.</h1>
    <p>Your skills get you noticed. Your story makes you memorable. Play through fast challenges, make smart career moves and discover the brand employers remember.</p>
-   <div class="actions"><button class="btn primary" onclick="startGame()">Start the sprint →</button><button class="btn secondary" onclick="showSection('how')">How to play</button></div>
+   <div class="actions"><button class="btn primary" onclick="startGame()">Start the sprint →</button><button class="btn secondary" onclick="showHome()">How to play</button></div>
    <div class="hero-art">🎯</div>
   </div>
   <aside class="hero-side">
@@ -107,7 +107,7 @@ footer{text-align:center;color:#718199;font-size:.8rem;padding:20px}
 
  <section class="panel" id="profile">
   <div class="section-head"><h2>👋 First, meet your player</h2><span class="pill">1 minute setup</span></div>
-  <div class="field"><label for="playerName"><b>Your name / gamer tag</b></label><input id="playerName" maxlength="36" placeholder="e.g. BrandBoss27" value=""></div>
+  <div class="field"><label for="playerName"><b>Your name / gamer tag</b></label><input id="playerName" autocomplete="off" maxlength="36" placeholder="e.g. BrandBoss27" value=""></div>
   <div class="actions"><button class="btn secondary" onclick="savePlayer()">Save player profile</button><span class="muted" id="profileStatus" style="align-self:center">Choose a name to personalise your sprint.</span></div>
  </section>
 
@@ -138,7 +138,7 @@ footer{text-align:center;color:#718199;font-size:.8rem;padding:20px}
   <h2 style="font-size:2.2rem;margin:12px 0" id="resultTitle">You showed up. That's a win.</h2>
   <p class="muted" id="resultCopy"></p>
   <div class="statline"><div class="stat"><strong id="finalXP">0</strong><small>XP earned</small></div><div class="stat"><strong id="finalCorrect">0/10</strong><small>Correct answers</small></div><div class="stat"><strong id="finalBadge">🌱</strong><small>Your badge</small></div></div>
-  <div class="actions"><button class="btn green" onclick="makeCertificate()">Get participation certificate</button><button class="btn secondary" onclick="showLeaderboard()">View leaderboard</button><button class="btn coral" onclick="restart()">Play again</button></div>
+  <div class="actions"><button class="btn green" onclick="makeCertificate()">Get participation certificate</button><button class="btn secondary" onclick="showLeaderboard()">View leaderboard</button><button class="btn coral" id="againBtn" onclick="restart()">Play again</button><button class="btn primary" onclick="newPlayer()">Next player →</button></div>
  </section>
 
  <section class="panel hidden" id="leaderboard">
@@ -200,8 +200,23 @@ const questions=[
 ];
 let index=0,score=0,xp=0,answered=false,player="Brand Sprinter",music=false,audioCtx=null;
 function showSection(id){["profile","how","game","results","leaderboard","certificate"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");}
-function savePlayer(){let v=document.getElementById("playerName").value.trim();if(v)player=v;document.getElementById("playerName").value=player;document.getElementById("profileStatus").textContent="Player ready: "+player+" ✨";toast("Profile saved!");}
-function startGame(){savePlayer();index=0;score=0;xp=0;document.getElementById("xp").textContent=xp;document.getElementById("heroXP").textContent=xp;document.getElementById("heroDone").textContent="0/10";showSection("game");renderQuestion();}
+function showHome(){showSection("profile");document.getElementById("how").classList.remove("hidden");}
+function savePlayer(){
+  let box=document.getElementById("playerName"),v=box.value.trim();
+  if(!v){document.getElementById("profileStatus").textContent="Please type your name first 👆";toast("Type your name to start");box.focus();return false;}
+  player=v;box.value=v;
+  document.getElementById("profileStatus").textContent="Player ready: "+player+" ✨";toast("Profile saved!");
+  return true;
+}
+// Clears the last player's details so the next student enters their own name
+function newPlayer(){
+  document.getElementById("playerName").value="";
+  document.getElementById("profileStatus").textContent="Choose a name to personalise your sprint.";
+  document.getElementById("heroXP").textContent="0";
+  document.getElementById("heroDone").textContent="0/10";
+  showHome();document.getElementById("playerName").focus();
+}
+function startGame(){if(!savePlayer()){showHome();document.getElementById("playerName").focus();return;}index=0;score=0;xp=0;document.getElementById("xp").textContent=xp;document.getElementById("heroXP").textContent=xp;document.getElementById("heroDone").textContent="0/10";showSection("game");renderQuestion();}
 function renderQuestion(){answered=false;let q=questions[index];document.getElementById("roundLabel").textContent="ROUND "+(index+1)+" · "+q.cat;document.getElementById("gameHeading").textContent="The Brand Builder";document.getElementById("questionCount").textContent="Challenge "+(index+1)+" of "+questions.length;document.getElementById("progressBar").style.width=(index/questions.length*100)+"%";document.getElementById("questionText").textContent=q.q;document.getElementById("feedback").className="feedback";document.getElementById("feedback").textContent="";document.getElementById("nextBtn").classList.add("hidden");let area=document.getElementById("options");area.innerHTML="";q.o.forEach((opt,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+opt;b.onclick=()=>choose(i,b);area.appendChild(b);});}
 function choose(choice,btn){if(answered)return;answered=true;let q=questions[index],good=choice===q.a;document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});if(good){score++;xp+=100;btn.classList.add("correct");celebrate("🎉");}else{btn.classList.add("wrong");}document.getElementById("xp").textContent=xp;document.getElementById("heroXP").textContent=xp;let f=document.getElementById("feedback");f.className="feedback show "+(good?"good":"bad");f.innerHTML="<b>"+(good?"Nice move! +100 XP":"Good learning moment")+"</b><br>"+q.e;document.getElementById("nextBtn").textContent=index===questions.length-1?"See my results →":"Next challenge →";document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("heroDone").textContent=(index+1)+"/10";}
 function nextQuestion(){if(index<questions.length-1){index++;renderQuestion();}else finish();}
@@ -248,12 +263,15 @@ function finish() {
     JSON.stringify(rows.slice(0, 8))
   );
 
+  document.getElementById("againBtn").textContent = "Play again as " + player;
+  document.getElementById("playerName").value = ""; // the top Start button asks the next student for a name
+
   showSection("results");
   celebrate("🎊");
 }
 function showLeaderboard(){let rows=JSON.parse(localStorage.getItem("brandSprintScores")||"[]");if(!rows.length)rows=[{name:player,xp:xp,score:score}];document.getElementById("leaderRows").innerHTML=rows.map((r,i)=>'<div class="leader-row '+(r.name===player?'me':'')+'"><div class="rank">'+(i+1)+'</div><div style="flex:1"><b>'+escapeHTML(r.name)+'</b><div class="muted" style="font-size:.8rem">'+r.score+'/10 correct</div></div><b>'+r.xp+' XP</b></div>').join("");showSection("leaderboard");}
 function makeCertificate(){document.getElementById("certName").textContent=player;document.getElementById("certDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});showSection("certificate");}
-function restart(){startGame();}
+function restart(){document.getElementById("playerName").value=player;startGame();}
 function toggleMusic(){if(!music){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();let notes=[261.63,329.63,392,523.25],i=0;music=true;document.getElementById("musicBtn").textContent="♫ Music: On";window.musicLoop=setInterval(()=>{if(!music)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.22);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.23);},280);}catch(e){toast("Audio is unavailable in this browser.");}}else{music=false;clearInterval(window.musicLoop);document.getElementById("musicBtn").textContent="♫ Music: Off";}}
 function celebrate(symbol){let box=document.getElementById("floaties");for(let i=0;i<9;i++){let s=document.createElement("span");s.className="floaty";s.textContent=[symbol,"✨","💙","🙌","⭐"][i%5];s.style.left=(5+Math.random()*90)+"%";s.style.animationDelay=(Math.random()*.6)+"s";box.appendChild(s);setTimeout(()=>s.remove(),3000);}}
 function toast(msg){let t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800);}
